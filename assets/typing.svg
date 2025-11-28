@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Typing animation SVG for README -->
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="140" viewBox="0 0 700 140" role="img" aria-label="Typing animation">
+  <style>
+    .bg { fill: #0f1724; }
+    .text { font-family: Inter, Roboto, sans-serif; font-size: 36px; fill: #e6eef6; letter-spacing: 1px; }
+    .sub { font-size: 18px; fill: #9fb0c8; }
+
+    /* Clip rect used to reveal characters */
+    .reveal-rect { fill: white; transform-origin: left; }
+
+    /* blinking cursor */
+    .cursor { fill: #60a5fa; opacity: 1; }
+    .blink { animation: blink 1s steps(2,end) infinite; }
+    @keyframes blink { to { opacity: 0; } }
+
+    /* Smooth mask reveal */
+    .mask-rect { animation: typing 3.2s steps(24, end) forwards; }
+    @keyframes typing { from { width: 0px; } to { width: 420px; } }
+  </style>
+
+  <!-- background rounded area -->
+  <rect x="2" y="6" rx="18" ry="18" width="696" height="128" fill="#041025" opacity="0.90"/>
+
+  <!-- Title text group -->
+  <g transform="translate(40,44)">
+    <!-- The fixed title behind the mask (visible color) -->
+    <text class="text" x="0" y="10">Text to Speech — speak your ideas</text>
+
+    <!-- Mask to reveal the same text progressively -->
+    <defs>
+      <clipPath id="text-mask">
+        <rect class="mask-rect" x="0" y="-30" width="0" height="80" />
+      </clipPath>
+    </defs>
+
+    <!-- The revealed text (slightly brighter) -->
+    <text class="text" x="0" y="10" clip-path="url(#text-mask)" fill="#cfefff">Text to Speech — speak your ideas</text>
+
+    <!-- Cursor -->
+    <rect class="cursor blink" x="420" y="-26" width="6" height="48" rx="2" />
+
+    <!-- Subtitle -->
+    <text class="sub" x="0" y="46">Fast • Natural sounding • Cross-platform</text>
+  </g>
+
+  <!-- Accessibility: hidden for screen readers since aria-label provided -->
+  <title>Typing animation: Text to Speech — speak your ideas</title>
+</svg>
